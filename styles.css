@@ -1,0 +1,7 @@
+#side-nav>div>div>div:is([aria-label*="Recommended" i], [aria-label*="Also Watch" i]) {
+    display: none !important;
+}
+
+#side-nav.TRBG-show>div>div>div:is([aria-label*="Recommended" i], [aria-label*="Also Watch" i]) {
+    display: flex !important;
+}
