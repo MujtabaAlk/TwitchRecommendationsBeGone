@@ -1,10 +1,12 @@
+import browser from "webextension-polyfill";
+
 async function handleActionClick() {
     let queryOptions = { currentWindow: true, active: true };
     let [tab] = await browser.tabs.query(queryOptions);
 
     const [execResult] = await browser.scripting
         .executeScript({
-            target: { tabId: tab.id },
+            target: { tabId: tab.id ?? 0 },
             func: toggleClass,
         });
 
@@ -29,7 +31,7 @@ async function handleActionClick() {
 }
 
 function toggleClass() {
-    return document.getElementById("side-nav").classList.toggle("TRBG-show");
+    return document.getElementById("side-nav")?.classList.toggle("TRBG-show");
 }
 
 browser.action.onClicked.addListener(handleActionClick);
