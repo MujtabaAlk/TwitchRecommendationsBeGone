@@ -1,7 +1,15 @@
-#side-nav>div>div>div:is([aria-label*="Recommended" i], [aria-label*="Also Watch" i]) {
+#side-nav>div>div>div:is([aria-label*="Recommended" i], [aria-label*="Also Watch" i], [aria-label*="Live Channels" i]) {
     display: none !important;
 }
 
-#side-nav.TRBG-show>div>div>div:is([aria-label*="Recommended" i], [aria-label*="Also Watch" i]) {
+.TRBG-show #side-nav>div>div>div:is([aria-label*="Recommended" i], [aria-label*="Also Watch" i], [aria-label*="Live Channels" i]) {
     display: flex !important;
+}
+
+#following-page-main-content>div>div:nth-child(2) {
+    display: none !important;
+}
+
+.TRBG-show #following-page-main-content>div>div:nth-child(2) {
+    display: block !important;
 }

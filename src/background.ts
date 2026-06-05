@@ -31,7 +31,7 @@ async function handleActionClick() {
 }
 
 function toggleClass() {
-    return document.getElementById("side-nav")?.classList.toggle("TRBG-show");
+    return document.body.classList.toggle("TRBG-show");
 }
 
 browser.action.onClicked.addListener(handleActionClick);
