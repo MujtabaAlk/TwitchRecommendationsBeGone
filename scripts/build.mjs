@@ -1,7 +1,7 @@
 import { createWriteStream } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import { build } from "esbuild";
 import fs from "fs-extra";
 
@@ -95,7 +95,7 @@ console.log(`Packaged ${targetArg} extension: ${path.relative(rootDir, packagePa
 function zipDirectory(sourceDir, outputPath) {
     return new Promise((resolve, reject) => {
         const output = createWriteStream(outputPath);
-        const archive = archiver("zip", { zlib: { level: 9 } });
+        const archive = new ZipArchive({ zlib: { level: 9 } });
 
         output.on("close", resolve);
         output.on("error", reject);
